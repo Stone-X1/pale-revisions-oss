@@ -1,0 +1,9 @@
+{
+  "id": "pale-revisions",
+  "name": "PALE Revisions",
+  "version": "1.0.0",
+  "minAppVersion": "1.7.0",
+  "description": "Local editing history, Git snapshots, draft review, and backup in an independent Vault.",
+  "author": "PALE",
+  "isDesktopOnly": true
+}

@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+.obsidian/
+build/
+dist/
+state/
+installation.json
+*.sqlite*
+*.db
+*.bundle
+*.log
