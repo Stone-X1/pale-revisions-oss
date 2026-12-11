@@ -302,3 +302,5 @@ function mountProject(root, plugin) {
   }).catch(error => note(error.message));
   return () => { closed = true; generation++; root.replaceChildren(); };
 }
+
+module.exports = {mountProject};
