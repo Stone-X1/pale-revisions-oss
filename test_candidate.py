@@ -35,6 +35,11 @@ class BundleTest(unittest.TestCase):
         snapshot=lambda folder:{p.name:p.read_bytes() for p in folder.iterdir()}
         self.assertEqual(snapshot(a),snapshot(b))
         subprocess.run(['node','--check',str(a/'main.js')],check=True)
+    def test_built_entry_loads_with_host_stubs(self):
+        bundle = self.tmp / 'bundle'
+        build(bundle)
+        probe = Path(__file__).resolve().parent / 'tests' / 'load-bundle.cjs'
+        subprocess.run(['node', str(probe), str(bundle / 'main.js')], check=True)
     def test_built_writer_retains_two_versions(self):
         bundle=self.tmp/'bundle'
         build(bundle);sys.path.insert(0,str(bundle))

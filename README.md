@@ -32,3 +32,7 @@ The bundle on its own does not configure a vault; use the disposable-vault comma
 ## What was tested
 
 Byte-identical builds into two destinations, JavaScript syntax checking, refusal to overwrite an existing directory, generated sample-vault settings, and reading both revisions of synthetic text using the built Python backend. Physical editing, input methods, compatibility with other plugins and real-world recovery are not established by these checks.
+
+## Development
+
+[Working on PALE Revisions](CONTRIBUTING.md) covers where to edit, how to test a change and what requires an Obsidian check. The [changelog](CHANGELOG.md) separates the public snapshot from unreleased work.
