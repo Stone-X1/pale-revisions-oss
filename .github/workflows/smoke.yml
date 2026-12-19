@@ -21,3 +21,4 @@ jobs:
           python3 --version
           node --version
           python3 -IB test_candidate.py
+          python3 -IB demo_history.py
