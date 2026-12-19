@@ -2,14 +2,29 @@
 
 An experimental local editing history for Obsidian Desktop. Find an earlier sentence, compare it with the preceding version, and copy it without replacing your current draft. Try it in a **new, disposable vault**, not a vault containing real writing. It is not a substitute for an independent backup.
 
-## Try a sample vault
+## See it work in 30 seconds
 
-You need a desktop environment with Python 3.10+ and Git. Node.js is used for the build smoke test. This experimental snapshot was exercised on macOS only.
+From this repository, run `python3 -IB demo_history.py` with Python 3.10 or later. It builds the plugin in a temporary directory, sends two fictional edits through its Python history backend, and prints the retrieved difference:
 
-    python3 -IB test_candidate.py
-    python3 -IB demo_vault.py /path/to/new-demo
+```diff
+--- Example.md (earlier)
++++ Example.md (current)
+@@ -1 +1 @@
+-The ferry left at six.
++The ferry left at seven.
+```
 
-The second command requires a directory that does **not** already exist. Open the resulting directory as a vault in Obsidian Desktop and, if you choose to trust the code, enable the local plugin. The plugin records locally; no remote service or account is needed for the demo. The desktop demo workflow has not yet passed native UI acceptance for this source distribution.
+The demo checks that the current note stays byte-for-byte unchanged, then removes its temporary sandbox. No Obsidian installation, existing vault, or account is needed for this backend demo. This is terminal output, not an Obsidian screenshot or a native-interface test.
+
+## Install into a disposable vault
+
+Use Obsidian Desktop on macOS, Python 3.10+, and Git (or download and extract the source). This is a source preview, not an Obsidian Community Plugins release. From the repository root:
+
+```sh
+python3 -IB demo_vault.py "$HOME/Desktop/pale-revisions-demo"
+```
+
+The destination must not already exist. In Obsidian, select **Open folder as vault** and choose that folder. If you trust the source, allow community plugins in this disposable vault and confirm **PALE Revisions** is enabled. The generated installation settings contain machine-local paths, so regenerate the demo if you switch machines or move the vault. Do not install it in an existing vault. The desktop walkthrough below is documented from the code, not a native acceptance result.
 
 ### Find a sentence without rolling back the note
 
@@ -31,7 +46,7 @@ The bundle on its own does not configure a vault; use the disposable-vault comma
 
 ## What was tested
 
-Byte-identical builds into two destinations, JavaScript syntax checking, refusal to overwrite an existing directory, generated sample-vault settings, and reading both revisions of synthetic text using the built Python backend. Physical editing, input methods, compatibility with other plugins and real-world recovery are not established by these checks.
+Run `python3 -IB test_candidate.py` with Python 3.10+ and Node.js. The smoke tests cover byte-identical builds into two destinations, JavaScript syntax checking, refusal to overwrite an existing directory, generated sample-vault settings, and reading both revisions of synthetic text using the built Python backend. Physical editing, input methods, compatibility with other plugins and real-world recovery are not established by these checks.
 
 ## Development
 

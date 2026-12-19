@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Add a contributor guide and a synthetic smoke-test workflow. No plugin behavior changed.
+- Add a contributor guide and a synthetic smoke-test workflow. Add a no-Obsidian terminal demo that shows an actual retrieved text diff without modifying the current note, plus a disposable-vault setup guide. No plugin behavior changed.
 
 ## Initial public source snapshot · eacf77c
 
